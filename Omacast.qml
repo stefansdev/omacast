@@ -538,16 +538,18 @@ Item {
     root.appNameByClass = names
   }
 
+  // `id` is a DesktopEntries id, used as is: stripping ".desktop" from it
+  // breaks ids that end in ".desktop" themselves (ai.opencode.desktop).
   function launchApp(id, name) {
-    var desktopId = root.normalizeDesktopId(id)
-    if (!desktopId) return
-    Util.execDetached("uwsm-app -- gtk-launch " + Util.shellQuote(desktopId + ".desktop"))
+    var file = Engine.desktopFileName(id)
+    if (!file) return
+    Util.execDetached("uwsm-app -- gtk-launch " + Util.shellQuote(file))
   }
 
   function removeApp(id, name) {
-    var desktopId = root.normalizeDesktopId(id)
-    if (!desktopId) return
-    Util.execDetached(Util.shellQuote(root.omarchyPath + "/bin/omarchy-remove-launcher-entry") + " " + Util.shellQuote(desktopId) + " " + Util.shellQuote(String(name || desktopId)))
+    var file = Engine.desktopFileName(id)
+    if (!file) return
+    Util.execDetached(Util.shellQuote(root.omarchyPath + "/bin/omarchy-remove-launcher-entry") + " " + Util.shellQuote(file) + " " + Util.shellQuote(String(name || String(id).trim())))
   }
 
   function prettyClass(cls) {
