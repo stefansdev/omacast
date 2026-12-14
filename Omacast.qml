@@ -1512,6 +1512,11 @@ Item {
     notesDir: root.notesDir()
     stateDir: root.stateDir
     fontFamily: root.fontFamily
+    // Color.menu is undefined inside NotesWindow's import scope; pass the
+    // launcher's resolved theme colors so the editor text isn't black on black.
+    background: root.background
+    foreground: root.foreground
+    accent: root.accent
     baseSize: (root.config.notes && root.config.notes.textSize) || 15
     showFormatBar: !root.config.notes || root.config.notes.formatBar !== false
     escapeCloses: !root.config.notes || root.config.notes.escapeCloses !== false
