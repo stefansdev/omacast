@@ -6,6 +6,7 @@ import Quickshell.Io
 import Quickshell.Hyprland
 import Quickshell.Wayland
 import qs.Commons
+import qs.Commons as Commons
 
 // Floating notes, Raycast Notes style: a small always-on-top panel holding one
 // Markdown note at a time, with a notes browser, a formatting bar and autosave.
@@ -22,9 +23,9 @@ Item {
   property real baseSize: Style.font.title
   property bool showFormatBar: true
   property bool escapeCloses: true
-  property color background: Color.menu.background
-  property color foreground: Color.menu.text
-  property color accent: Color.accent
+  property color background: Commons.Color.menu.background
+  property color foreground: Commons.Color.menu.text
+  property color accent: Commons.Color.accent
 
   property bool opened: false
   property string currentPath: ""
